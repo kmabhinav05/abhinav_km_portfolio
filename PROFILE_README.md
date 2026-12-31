@@ -44,7 +44,7 @@ I am a **BCA graduate** working as a **Data Analyst Trainee** at **Febno Technol
 
 * 💼 **Experience**: Data Analyst Trainee at **Febno Technologies**, Malappuram, Kerala (`06/2026 – Present`)
 * 🎓 **Education**: Skill Diploma in Data Analytics — **Techno Dot Academy of R&D&I** (`06/2026 – Present`) &bull; BCA — **University of Calicut** (`2023 – 2026`)
-* 📜 **Certification**: **Data Analytics Using AI** — **Bluegen Solutions**
+* 📜 **Certification**: [**Data Analytics Using AI**](https://drive.google.com/file/d/1sQP6uQ8rqwRjGTVqbw64BURNqK-wUMJa/view?usp=drive_link) — **Bluegen Solutions**
 * 🤝 **Open To**: Entry-level Data Analyst roles, Business Intelligence opportunities, data visualization projects, and collaborative SQL query optimization.
 
 ---

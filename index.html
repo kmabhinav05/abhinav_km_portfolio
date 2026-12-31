@@ -253,6 +253,16 @@
     html.light #experience .exp-desc {
       color: #334155 !important;
     }
+    html.light #experience .cert-link-btn {
+      background-color: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light #experience .cert-link-btn:hover {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
 
     /* Contact Light */
     html.light #contact {
@@ -425,6 +435,16 @@
     }
     html.dark #experience .exp-desc {
       color: #cbd5e1 !important;
+    }
+    html.dark #experience .cert-link-btn {
+      background-color: rgba(255, 255, 255, 0.07) !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    html.dark #experience .cert-link-btn:hover {
+      background-color: #10b981 !important;
+      color: #060908 !important;
+      border-color: #10b981 !important;
     }
 
     /* Contact Dark */
@@ -1362,47 +1382,96 @@
           </ul>
         </div>
 
-        <!-- Entry 2: Education -->
-        <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
-          <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
-            Skill Diploma in Data Analytics
-          </h3>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-            <span class="company-text">Techno Dot Academy of R&amp;D&amp;I &bull; Malappuram, Kerala</span>
-            <span class="date-pill font-mono text-xs px-3 py-1 rounded-full w-fit">06/2026 – Present</span>
-          </div>
-          <p class="exp-desc text-sm leading-relaxed pt-1">
-            Education &bull; Specialized training in Data Analytics.
-          </p>
+      </div>
+
+      <!-- Education Subsection -->
+      <div id="education" class="pt-20 sm:pt-24" style="scroll-margin-top: 100px;">
+        <div class="w-full overflow-x-hidden hide-scrollbar mb-12">
+          <h2 class="staggered-text font-serif text-6xl sm:text-8xl md:text-9xl font-bold"
+              data-staggered-text="Education."
+              data-segment-by="chars"
+              data-direction="top"
+              data-stagger-direction="forward"
+              data-delay="40"
+              data-duration="0.65"
+              data-blur="true">
+            Education.
+          </h2>
         </div>
 
-        <!-- Entry 3: Education -->
-        <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
-          <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
-            Bachelor of Computer Applications (BCA)
-          </h3>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-            <span class="company-text">University of Calicut &bull; Malappuram, Kerala</span>
-            <span class="date-pill font-mono text-xs px-3 py-1 rounded-full w-fit">2023 – 2026</span>
+        <div class="space-y-12 max-w-4xl">
+
+          <!-- Education 1 -->
+          <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
+            <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
+              Skill Diploma in Data Analytics
+            </h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <span class="company-text">Techno Dot Academy of R&amp;D&amp;I &bull; Malappuram, Kerala</span>
+              <span class="date-pill font-mono text-xs px-3 py-1 rounded-full w-fit">06/2026 – Present</span>
+            </div>
+            <p class="exp-desc text-sm leading-relaxed pt-1">
+              Education &bull; Specialized training in Data Analytics.
+            </p>
           </div>
-          <p class="exp-desc text-sm leading-relaxed pt-1">
-            Education &bull; Undergraduate degree in Computer Applications.
-          </p>
+
+          <!-- Education 2 -->
+          <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
+            <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
+              Bachelor of Computer Applications (BCA)
+            </h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <span class="company-text">University of Calicut &bull; Malappuram, Kerala</span>
+              <span class="date-pill font-mono text-xs px-3 py-1 rounded-full w-fit">2023 – 2026</span>
+            </div>
+            <p class="exp-desc text-sm leading-relaxed pt-1">
+              Education &bull; Undergraduate degree in Computer Applications.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Certifications Subsection -->
+      <div id="certifications" class="pt-20 sm:pt-24" style="scroll-margin-top: 100px;">
+        <div class="w-full overflow-x-hidden hide-scrollbar mb-12">
+          <h2 class="staggered-text font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold"
+              data-staggered-text="Certifications."
+              data-segment-by="chars"
+              data-direction="top"
+              data-stagger-direction="forward"
+              data-delay="40"
+              data-duration="0.65"
+              data-blur="true">
+            Certifications.
+          </h2>
         </div>
 
-        <!-- Entry 4: Certification -->
-        <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
-          <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
-            Data Analytics Using AI
-          </h3>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-            <span class="company-text">Bluegen Solutions &bull; Certification</span>
-          </div>
-          <p class="exp-desc text-sm leading-relaxed pt-1">
-            Learned data analysis, data visualization and AI-powered tools for generating actionable business insights.
-          </p>
-        </div>
+        <div class="space-y-12 max-w-4xl">
 
+          <!-- Certification 1 -->
+          <div class="timeline-item border-l-2 pl-6 sm:pl-8 space-y-3 reveal-item">
+            <h3 class="role-title text-xl sm:text-2xl font-bold font-serif">
+              Data Analytics Using AI
+            </h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <span class="company-text">Bluegen Solutions &bull; Certification</span>
+              <a href="https://drive.google.com/file/d/1sQP6uQ8rqwRjGTVqbw64BURNqK-wUMJa/view?usp=drive_link"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="cert-link-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full w-fit transition-colors duration-200">
+                <span>View Certificate</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+                </svg>
+              </a>
+            </div>
+            <p class="exp-desc text-sm leading-relaxed pt-1">
+              Learned data analysis, data visualization and AI-powered tools for generating actionable business insights.
+            </p>
+          </div>
+
+        </div>
       </div>
 
     </section>
