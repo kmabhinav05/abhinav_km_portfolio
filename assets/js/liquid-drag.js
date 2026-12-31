@@ -24,37 +24,47 @@ uniform vec2 sizes;
 uniform bool rotateImages;
 uniform vec3 layoutA, layoutB;
 uniform vec3 effects;
-uniform float aspect, progress, velocity, pointerY;
+uniform float aspect, progress, velocity, pointerY, auraAlpha;
 
 float bell(float x) { return exp(-x * x); }
 
-vec3 layer(sampler2D tex, vec2 p, float split, vec3 base) {
+// Premultiplied alpha layer compositing with optional RGB chromatic dispersion
+vec4 layer(sampler2D tex, vec2 p, float split, vec4 base) {
   vec2 dx = dFdx(p), dy = dFdy(p);
   vec4 c = textureGrad(tex, p, dx, dy);
-  if (split < 0.00005) return c.rgb + base * (1.0 - c.a);
+  if (split < 0.00005) {
+    return vec4(c.rgb + base.rgb * (1.0 - c.a), c.a + base.a * (1.0 - c.a));
+  }
   vec4 r = textureGrad(tex, p - vec2(split, 0.0), dx, dy);
   vec4 b = textureGrad(tex, p + vec2(split, 0.0), dx, dy);
-  return vec3(r.r, c.g, b.b) + base * (1.0 - vec3(r.a, c.a, b.a));
+  vec3 fgA = vec3(r.a, c.a, b.a);
+  float maxA = max(max(r.a, c.a), b.a);
+  return vec4(vec3(r.r, c.g, b.b) + base.rgb * (1.0 - fgA), maxA + base.a * (1.0 - maxA));
 }
 
-vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, vec3 metrics, float split) {
+vec4 slide(vec2 p, float offset, vec3 aura, sampler2D title, sampler2D product, vec3 metrics, float split) {
   float scale = min(1.0, aspect / 1.9);
   float unit = min(1.0, aspect * 0.8);
-  vec2 light = (p - vec2(0.5 - offset * 0.2, 0.30)) * vec2(aspect, 1.0);
-  vec3 color = bg + 0.094 * exp(-2.55 * dot(light, light));
 
-  vec2 t = (p - vec2(0.5 - offset * 0.2422, 0.205 + 0.05 * (1.0 - scale) + 0.084 * abs(offset))) * vec2(aspect, 1.0);
-  t.y += 0.07 * offset * t.x;
-  float textWidth = min(0.26 * scale * metrics.x, 0.82 * aspect) * sizes.x;
+  // Soft feathered radial aura centered behind the mockup (fades cleanly to 0 before edges)
+  vec2 glowPos = (p - vec2(0.5 - offset * 0.22, 0.60)) * vec2(aspect * 0.72, 1.35);
+  float glowA = auraAlpha * exp(-3.8 * dot(glowPos, glowPos));
+  vec4 color = vec4(aura * glowA, glowA);
+
+  // Slide title sits clearly above the mockup with generous breathing room
+  vec2 t = (p - vec2(0.5 - offset * 0.2422, 0.165 + 0.04 * (1.0 - scale) + 0.075 * abs(offset))) * vec2(aspect, 1.0);
+  t.y += 0.065 * offset * t.x;
+  float textWidth = min(0.245 * scale * metrics.x, 0.78 * aspect) * sizes.x;
   vec2 q = t / max(0.001, textWidth) * vec2(1.0, metrics.y) + 0.5;
   color = layer(title, q, split / max(0.001, textWidth), color);
 
-  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.59 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
+  // Dashboard mockup sits below the title
+  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.615 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
   if (rotateImages) {
     float a = offset * 0.52;
     i = mat2(cos(a), -0.74 * sin(a), 1.35 * sin(a), cos(a)) * i;
   }
-  float side = max(0.001, 1.094 * unit * sizes.y * metrics.z);
+  float side = max(0.001, 1.06 * unit * sizes.y * metrics.z);
   return layer(product, i / side + 0.5, split / side, color);
 }
 
@@ -75,20 +85,25 @@ void main() {
   p.y += (y * 0.023 * lens + 0.013 * sin(uv.y * 7.5 + x * 21.0) * band) * amount * effects.x;
   float split = (0.006 * lens + 0.0018 * band) * effects.y * amount;
   float mixEdge = smoothstep(-0.014, 0.014, d);
-  vec3 color;
+  vec4 color = vec4(0.0);
   if (mixEdge < 1.0) color = slide(p, progress, bgA, titleA, imageA, layoutA, split);
   if (mixEdge > 0.0) {
-    vec3 other = slide(p, progress - 1.0, bgB, titleB, imageB, layoutB, split);
+    vec4 other = slide(p, progress - 1.0, bgB, titleB, imageB, layoutB, split);
     color = mixEdge == 1.0 ? other : mix(color, other, mixEdge);
   }
+  // Subtle liquid glass highlight riding the moving refraction edge
   float ridge = x + 0.023 * cos(uv.y * 6.28) + 0.008 + 0.008 * sin(uv.y * 14.0);
   float glint = smoothstep(-1.25, 1.25, speed);
-  float gleam = 0.19 * bell(ridge * 63.0) + 0.095 * bell(ridge * 34.0);
-  gleam += mix(0.23, 0.035, glint) * bell((ridge + 0.083) * 90.0);
-  gleam += mix(0.052, 0.223, glint) * bell((ridge - 0.134) * 92.0);
-  gleam += 0.075 * bell((ridge - 0.207) * 52.0) + 0.061 * bell((ridge + 0.174) * 44.0);
-  color += amount * effects.z * (gleam * (1.0 - color * 0.62) + 0.13 * band * (0.53 - color));
-  fragColor = vec4(color, 1.0);
+  float gleam = 0.18 * bell(ridge * 63.0) + 0.09 * bell(ridge * 34.0);
+  gleam += mix(0.22, 0.035, glint) * bell((ridge + 0.083) * 90.0);
+  gleam += mix(0.05, 0.21, glint) * bell((ridge - 0.134) * 92.0);
+  gleam += 0.07 * bell((ridge - 0.207) * 52.0) + 0.055 * bell((ridge + 0.174) * 44.0);
+  float edgeMask = smoothstep(0.0, 0.09, uv.y) * smoothstep(1.0, 0.91, uv.y)
+                 * smoothstep(0.0, 0.06, uv.x) * smoothstep(1.0, 0.94, uv.x);
+  float shineAlpha = clamp(gleam, 0.0, 1.0) * amount * effects.z * edgeMask * (0.28 + 0.72 * color.a);
+  vec3 finalRgb = color.rgb + vec3(shineAlpha) * (1.0 - color.rgb * 0.35);
+  float finalA = clamp(color.a + shineAlpha * 0.55, 0.0, 1.0);
+  fragColor = vec4(finalRgb, finalA);
 }`;
 
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -343,7 +358,7 @@ void main() {
   };
 
   function createRenderer(canvas, items, refresh) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true });
     if (!gl) return null;
     const program = makeProgram(gl);
     if (!program) return null;
@@ -360,7 +375,8 @@ void main() {
       'layoutB',
       'sizes',
       'rotateImages',
-      'effects'
+      'effects',
+      'auraAlpha'
     ]) {
       uniforms[key] = gl.getUniformLocation(program, key);
     }
@@ -518,7 +534,10 @@ void main() {
         gl.uniform1f(uniforms.progress, progress);
         gl.uniform1f(uniforms.velocity, speed);
         gl.uniform1f(uniforms.pointerY, y);
+        gl.uniform1f(uniforms.auraAlpha, typeof options.auraAlpha === 'number' ? options.auraAlpha : 0.22);
         gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         return true;
       },
@@ -576,7 +595,7 @@ void main() {
       if (this.opts.keyboard && this.count > 1) root.tabIndex = 0;
       root.style.touchAction = this.opts.draggable && this.count > 1 ? 'pan-y pinch-zoom' : 'auto';
       root.style.cursor = this.opts.draggable && this.count > 1 ? 'grab' : '';
-      root.style.background = this.items[this.index].background || '#d4d7e5';
+      root.style.background = 'transparent';
 
       const canvas = document.createElement('canvas');
       canvas.className = 'liquid-drag__canvas';
@@ -876,11 +895,11 @@ void main() {
     updateFallbackUI() {
       const item = this.items[this.index];
       if (!item) return;
-      this.root.style.background = item.background || '#d4d7e5';
+      this.root.style.background = 'transparent';
       this.fbTitle.textContent = item.title;
       this.fbTitle.style.fontFamily = this.opts.fontFamily;
       this.fbTitle.style.fontWeight = this.opts.fontWeight;
-      this.fbTitle.style.color = item.color || '#171923';
+      this.fbTitle.style.color = item.color || '#0f172a';
       this.fbTitle.style.fontSize = `min(${this.opts.titleSize * 10}cqw, ${this.opts.titleSize * 18}cqh)`;
       this.fbImg.src = item.image;
       this.fbImg.style.transform = `translate(-50%, -50%) scale(${this.opts.imageSize * (item.imageScale ?? 1)})`;
@@ -889,8 +908,9 @@ void main() {
       if (this.nextBtn) this.nextBtn.disabled = !this.opts.loop && this.index >= this.count - 1;
     }
 
-    setItems(nextItems) {
+    setItems(nextItems, extraOpts) {
       this.items = nextItems;
+      if (extraOpts) Object.assign(this.opts, extraOpts);
       this.renderer?.updateItems(nextItems);
       this.updateFallbackUI();
       this.refresh?.();
@@ -915,11 +935,11 @@ void main() {
       tags: ['Advanced Excel', 'Pivot Tables', 'Charts & Slicers', 'KPI Analysis'],
       github: 'https://github.com/kmabhinav05',
       image: PROJECT_SVGS.excel,
-      imageScale: 1.06,
-      lightBg: '#b9e3d5',
-      lightColor: '#063024',
-      darkBg: '#0b2b23',
-      darkColor: '#d1fae5'
+      imageScale: 1.02,
+      lightBg: '#10b981',
+      lightColor: '#0f172a',
+      darkBg: '#10b981',
+      darkColor: '#f8fafc'
     },
     {
       slideTitle: 'Online Bookstore',
@@ -931,11 +951,11 @@ void main() {
       tags: ['PostgreSQL', 'JOINs', 'GROUP BY / HAVING', 'Subqueries'],
       github: 'https://github.com/kmabhinav05',
       image: PROJECT_SVGS.postgres,
-      imageScale: 1.06,
-      lightBg: '#c4d8f7',
-      lightColor: '#0f2448',
-      darkBg: '#0f203c',
-      darkColor: '#dbeafe'
+      imageScale: 1.02,
+      lightBg: '#3b82f6',
+      lightColor: '#0f172a',
+      darkBg: '#3b82f6',
+      darkColor: '#f8fafc'
     },
     {
       slideTitle: 'Python EDA',
@@ -947,11 +967,11 @@ void main() {
       tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Plotly'],
       github: 'https://github.com/kmabhinav05',
       image: PROJECT_SVGS.python,
-      imageScale: 1.06,
-      lightBg: '#f4dcb8',
-      lightColor: '#3a2107',
-      darkBg: '#2b1c0a',
-      darkColor: '#fef3c7'
+      imageScale: 1.02,
+      lightBg: '#f59e0b',
+      lightColor: '#0f172a',
+      darkBg: '#f59e0b',
+      darkColor: '#f8fafc'
     },
     {
       slideTitle: 'Attendance BI',
@@ -963,11 +983,11 @@ void main() {
       tags: ['Power BI', 'DAX', 'Power Query', 'KPI Cards'],
       github: 'https://github.com/kmabhinav05',
       image: PROJECT_SVGS.powerbi,
-      imageScale: 1.06,
-      lightBg: '#d8cbf4',
-      lightColor: '#25134a',
-      darkBg: '#1e1238',
-      darkColor: '#ede9fe'
+      imageScale: 1.02,
+      lightBg: '#8b5cf6',
+      lightColor: '#0f172a',
+      darkBg: '#8b5cf6',
+      darkColor: '#f8fafc'
     }
   ];
 
@@ -1048,8 +1068,9 @@ void main() {
       distortion: 1,
       dispersion: 1,
       shine: 1,
-      titleSize: 1.0,
-      imageSize: 1.02,
+      titleSize: 0.88,
+      imageSize: 0.96,
+      auraAlpha: initialTheme === 'dark' ? 0.24 : 0.16,
       rotateImages: false,
       fontFamily: "'Playfair Display', Georgia, serif",
       fontWeight: 600,
@@ -1082,7 +1103,9 @@ void main() {
     window.liquidDragInstance = {
       instance,
       setTheme(theme) {
-        instance.setItems(buildSlideItems(theme));
+        instance.setItems(buildSlideItems(theme), {
+          auraAlpha: theme === 'dark' ? 0.24 : 0.16
+        });
       }
     };
   }
