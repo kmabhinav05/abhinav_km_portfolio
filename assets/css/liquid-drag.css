@@ -1,0 +1,257 @@
+/* ========================================================================= */
+/* REACT BITS LIQUIDDRAG COMPONENT STYLES (Portfolio Showcase Integration)   */
+/* ========================================================================= */
+.liquid-drag-showcase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.liquid-drag-frame {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+html.dark .liquid-drag-frame {
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.liquid-drag {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-drag:focus-visible {
+  outline: 2px solid #3478ed;
+  outline-offset: -3px;
+}
+
+.liquid-drag__canvas,
+.liquid-drag__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.liquid-drag__fallback {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.48), transparent 75%);
+}
+
+html.dark .liquid-drag__fallback {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.1), transparent 75%);
+}
+
+.liquid-drag__fallback span {
+  position: absolute;
+  top: 20.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  line-height: 1;
+  text-align: center;
+}
+
+.liquid-drag__fallback img {
+  position: absolute;
+  left: 50%;
+  top: 59%;
+  width: min(71cqw, 88cqh);
+  height: 59%;
+  object-fit: contain;
+  filter: drop-shadow(0 3cqh 2.5cqh rgba(0, 0, 0, 0.28));
+}
+
+.liquid-drag__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.liquid-drag__arrow {
+  position: absolute;
+  top: 51%;
+  transform: translateY(-50%);
+  width: clamp(34px, 7.5cqh, 48px);
+  height: clamp(34px, 7.5cqh, 48px);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#ffffff, #eeeeee);
+  color: #1f2937;
+  border-radius: 50%;
+  border: none;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  padding: 0;
+  z-index: 5;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+html.dark .liquid-drag__arrow {
+  background: rgba(15, 23, 21, 0.85);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-drag__arrow::before {
+  content: '';
+  position: absolute;
+  width: max(44px, 100%);
+  height: max(44px, 100%);
+}
+
+.liquid-drag__arrow:enabled:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.liquid-drag__arrow:enabled:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.liquid-drag__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.liquid-drag__prev {
+  left: 2.4%;
+}
+
+.liquid-drag__next {
+  right: 2.4%;
+}
+
+.liquid-drag__hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.65);
+  color: #0f172a;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  opacity: 0.9;
+  transition: opacity 0.35s ease;
+}
+
+html.dark .liquid-drag__hint {
+  background: rgba(10, 15, 13, 0.65);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.liquid-drag-showcase[data-interacted='true'] .liquid-drag__hint {
+  opacity: 0;
+}
+
+/* Pagination dots */
+.liquid-drag__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.liquid-drag__dot {
+  height: 8px;
+  width: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.2);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+html.dark .liquid-drag__dot {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.liquid-drag__dot[aria-current='true'] {
+  width: 28px;
+  background: #0f172a;
+}
+
+html.dark .liquid-drag__dot[aria-current='true'] {
+  background: #10b981;
+}
+
+/* Synced Project Detail Card below the LiquidDrag stage */
+.liquid-drag__detail {
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-drag__detail.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.liquid-drag__counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  opacity: 0.7;
+  letter-spacing: 0.06em;
+}
+
+/* Responsive sizing */
+@media (max-width: 1024px) {
+  .liquid-drag-frame {
+    height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .liquid-drag-frame {
+    height: 330px;
+    border-radius: 1.25rem;
+  }
+
+  .liquid-drag__hint {
+    font-size: 10px;
+    padding: 4px 10px;
+    bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-drag__detail,
+  .liquid-drag__dot,
+  .liquid-drag__arrow {
+    transition: none;
+  }
+}
