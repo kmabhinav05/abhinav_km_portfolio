@@ -545,15 +545,15 @@ function initContactForm() {
 /* -------------------------------------------------------------------------- */
 /* 8. CV Download & Viewer Logic                                              */
 /* -------------------------------------------------------------------------- */
-const GOOGLE_DRIVE_CV_URL = 'https://drive.google.com/file/d/1OkKjk7z9MdCexpCY57LlAkbwtGp0alJ0/view?usp=sharing';
+const CV_URL = 'assets/Abhinav_K_M_Resume.pdf';
 
 function initCVDownload() {
   const cvButtons = document.querySelectorAll('.download-cv-btn');
 
   cvButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      // Direct opening to user's Google Drive CV document
-      window.open(GOOGLE_DRIVE_CV_URL, '_blank', 'noopener,noreferrer');
+      e.preventDefault();
+      window.open(CV_URL, '_blank', 'noopener,noreferrer');
     });
   });
 }

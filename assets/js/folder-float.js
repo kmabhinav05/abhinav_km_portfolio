@@ -56,11 +56,11 @@
       sublabel: '6 analytical tools',
       items: [
         'Advanced Excel',
-        'Pivot Tables',
         'VLOOKUP / XLOOKUP',
+        'INDEX-MATCH',
+        'Pivot Tables',
         'Power Query',
-        'DAX Measures',
-        'Charts & Slicers'
+        'DAX & Charts'
       ]
     },
     sql: {
@@ -69,10 +69,10 @@
       items: [
         'PostgreSQL',
         'MySQL',
-        'Multi-table Joins',
-        'CTEs & Subqueries',
+        'Joins & Subqueries',
+        'CTEs',
         'Window Functions',
-        'Data Aggregations'
+        'Aggregate & Cleaning'
       ]
     },
     python: {
@@ -83,7 +83,7 @@
         'NumPy',
         'Matplotlib',
         'Seaborn',
-        'Exploratory Data Analysis'
+        'Plotly'
       ]
     },
     powerbi: {
@@ -91,10 +91,10 @@
       sublabel: '5 dashboard methods',
       items: [
         'Data Modeling',
-        'DAX Measures',
+        'DAX',
+        'Data Cleaning',
         'Interactive Dashboards',
-        'KPI Scorecards',
-        'Star Schema'
+        'Data Visualization'
       ]
     }
   };

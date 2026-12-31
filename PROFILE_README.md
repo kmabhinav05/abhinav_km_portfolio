@@ -10,7 +10,7 @@
 <!-- ========================================================================= -->
 <div align="center">
   <a href="https://github.com/kmabhinav05">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=620&height=50&lines=%E2%9A%A1+Data+Analyst+%7C+BI+%26+Insights+Specialist;%F0%9F%93%8A+Transforming+Complex+Data+into+Decisions;%F0%9F%94%8D+Python+%E2%80%A2+SQL+%E2%80%A2+Power+BI+%E2%80%A2+Advanced+Excel;%F0%9F%A7%A0+Techno+Dot+Academy+of+R%26D%26I+Trainee" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=620&height=50&lines=%E2%9A%A1+Data+Analyst+%7C+BI+%26+Insights+Specialist;%F0%9F%93%8A+Transforming+Complex+Data+into+Decisions;%F0%9F%94%8D+Python+%E2%80%A2+SQL+%E2%80%A2+Power+BI+%E2%80%A2+Advanced+Excel;%F0%9F%A7%A0+Data+Analyst+Trainee+at+Febno+Technologies" alt="Typing SVG" />
   </a>
 </div>
 
@@ -40,10 +40,11 @@
 
 ### 🚀 About Me
 
-I am an analytical problem-solver and aspiring **Data Analyst** with a strong foundation in Computer Applications (BCA) from University of Calicut and active professional training at Techno Dot Academy of R&D&I. Rather than looking at numbers in isolation, I bridge technical data pipelines with business strategy—transforming complex datasets into clear, interactive visualizations, automated dashboards, and actionable insights.
+I am a **BCA graduate** working as a **Data Analyst Trainee** at **Febno Technologies** (Malappuram, Kerala) and pursuing a **Skill Diploma in Data Analytics** at **Techno Dot Academy of R&D&I**. Skilled in Excel, SQL, Python (Pandas, NumPy) and Power BI, I have hands-on experience in data cleaning, exploratory data analysis (EDA), KPI analysis and interactive dashboards. Certified in **Data Analytics Using AI** by **Bluegen Solutions**, I am seeking an entry-level Data Analyst role.
 
-* 💡 **My Approach**: Data Extraction & Cleansing $\rightarrow$ Exploratory Data Analysis (EDA) $\rightarrow$ Relational / Star-Schema Modeling $\rightarrow$ Interactive Dashboards & Business Storytelling.
-* 🔭 **Currently Focusing**: Advanced DAX calculations, high-performance PostgreSQL queries, automated data transformations, and AI-assisted analytics workflows.
+* 💼 **Experience**: Data Analyst Trainee at **Febno Technologies**, Malappuram, Kerala (`06/2026 – Present`)
+* 🎓 **Education**: Skill Diploma in Data Analytics — **Techno Dot Academy of R&D&I** (`06/2026 – Present`) &bull; BCA — **University of Calicut** (`2023 – 2026`)
+* 📜 **Certification**: **Data Analytics Using AI** — **Bluegen Solutions**
 * 🤝 **Open To**: Entry-level Data Analyst roles, Business Intelligence opportunities, data visualization projects, and collaborative SQL query optimization.
 
 ---
@@ -84,68 +85,48 @@ I am an analytical problem-solver and aspiring **Data Analyst** with a strong fo
 ### 🛠️ Featured Analytics Projects
 
 <details open>
-<summary><b>🔻 1. Sales Analysis Dashboard | Excel & DAX</b></summary>
+<summary><b>🔻 1. Sales Analysis Dashboard | Excel</b></summary>
 <br/>
 
-*An interactive commercial sales analysis suite evaluating customer transactions, revenue trends, and localized demand patterns.*
+*Analyzed 1,000 orders to identify revenue, sales trends and customer spending patterns.*
 
 | Attribute | Details |
 | :--- | :--- |
-| **Stack** | Microsoft Excel, Advanced Pivot Tables, Power Query, DAX, Dynamic Slicers |
-| **Workflow** | Ingested & cleaned 1,000+ transaction logs, normalized dates, modeled star-schema KPI matrices |
-| **Focus** | Occasion-based sales distribution, seasonal revenue spikes, customer purchasing power |
-| **Impact** | Isolated top 5 revenue-generating cities and high-margin product categories with strategic retail recommendations |
+| **Stack** | Microsoft Excel, Pivot Tables, Charts, Slicers |
+| **Workflow** | Built an interactive dashboard with Pivot Tables, charts and slicers to show key business metrics |
+| **Focus** | Evaluated revenue by occasion, category, product, month and city, identifying top products and cities |
 
 </details>
 
 <br/>
 
 <details>
-<summary><b>🔻 2. Relational Database & SQL Analytics Suite</b></summary>
+<summary><b>🔻 2. Online Bookstore Data Analysis | PostgreSQL</b></summary>
 <br/>
 
-*High-performance SQL querying framework engineered for multi-table business reporting, cohort analysis, and data cleaning.*
+*Relational SQL analysis evaluating bookstore sales revenue, customer behavior, genre performance, and inventory levels.*
 
 | Attribute | Details |
 | :--- | :--- |
-| **Stack** | PostgreSQL, MySQL, Relational Database Modeling |
-| **Workflow** | Built complex multi-table JOINs, Common Table Expressions (CTEs), nested subqueries, and window functions |
-| **Focus** | Data filtering, anomaly elimination, cumulative running totals, and partitioned customer segmentation |
-| **Impact** | Reduced manual aggregation overhead by ~40% and accelerated reporting queries across relational tables |
+| **Stack** | PostgreSQL, SQL |
+| **Workflow** | Queried Books, Customers and Orders tables using JOINs, GROUP BY, HAVING, aggregate functions and subqueries |
+| **Focus** | Sales revenue, customer purchasing behavior, book popularity, genre performance and inventory levels |
 
 </details>
 
 <br/>
 
 <details>
-<summary><b>🔻 3. Interactive Power BI Executive Dashboard</b></summary>
+<summary><b>🔻 3. Employee Attendance Dashboard | Power BI</b></summary>
 <br/>
 
-*End-to-end business intelligence dashboard providing real-time KPI visibility and multi-dimensional drill-downs for stakeholders.*
+*Interactive workforce analytics dashboard monitoring employee attendance and performance trends.*
 
 | Attribute | Details |
 | :--- | :--- |
-| **Stack** | Power BI Desktop, DAX Measures, Power Query ETL, Star-Schema Modeling |
-| **Workflow** | Automated data ingestion, data transformations, custom measure calculation, interactive card visualizations |
-| **Focus** | Dynamic date slicing, cross-filtering, revenue vs. target variance analysis, executive overview |
-| **Impact** | Empowered non-technical decision-makers to identify sales drop-offs and operational bottlenecks at a glance |
-
-</details>
-
-<br/>
-
-<details>
-<summary><b>🔻 4. Python Exploratory Data Analysis & Statistical Cleaning Suite</b></summary>
-<br/>
-
-*Automated data wrangling and statistical modeling pipeline leveraging Python's data science ecosystem.*
-
-| Attribute | Details |
-| :--- | :--- |
-| **Stack** | Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook |
-| **Workflow** | Outlier detection, null imputation, distribution normalization, Pearson correlation matrix computation |
-| **Focus** | Data integrity verification, feature inspection, automated descriptive statistics |
-| **Impact** | Standardized exploratory data prep time from hours to minutes with reusable modular analysis scripts |
+| **Stack** | Power BI Desktop, DAX, Power Query |
+| **Workflow** | Built DAX measures for attendance, absence, working hours and late check-ins with Power Query transformations |
+| **Focus** | KPI cards, interactive charts and slicers to analyze employee attendance trends |
 
 </details>
 

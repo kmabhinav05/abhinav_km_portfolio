@@ -3,139 +3,469 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curriculum Vitae - Abhinav K M | Data Analyst</title>
-  <!-- Local Tailwind CSS for offline reliability -->
-  <link rel="stylesheet" href="assets/css/tailwind.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Abhinav K M – Data Analyst Resume</title>
   <style>
-    body { font-family: 'Inter', -apple-system, sans-serif; background-color: #F8FAFC; color: #111827; }
-    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Calibri", "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #111111;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 16px auto 12px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .toolbar .back-link {
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .toolbar .back-link:hover {
+      background: #e2e8f0;
+    }
+
+    .toolbar .print-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+    }
+
+    .toolbar .print-btn:hover {
+      background: #1e293b;
+    }
+
+    .resume-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 28px;
+      background: #ffffff;
+      padding: 14mm 16mm;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #000000;
+      line-height: 1.1;
+    }
+
+    .header .role {
+      font-size: 10.5pt;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #111111;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px 16px;
+      font-size: 9.8pt;
+      color: #111111;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .contact-item:hover {
+      text-decoration: underline;
+    }
+
+    .contact-item svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 13px;
+    }
+
+    .section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1.2px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 7px;
+    }
+
+    .summary-text {
+      font-size: 10pt;
+      line-height: 1.42;
+      color: #111111;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 9px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 10pt;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .entry-date {
+      font-size: 9.8pt;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-subtitle {
+      font-size: 9.8pt;
+      color: #111111;
+      margin-top: 1px;
+    }
+
+    .cert-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .cert-title svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    ul.bullets {
+      list-style: disc;
+      margin: 4px 0 0 18px;
+      padding: 0;
+      font-size: 9.9pt;
+      line-height: 1.38;
+      color: #111111;
+    }
+
+    ul.bullets li {
+      margin-bottom: 2.5px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Table */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.9pt;
+      line-height: 1.38;
+    }
+
+    .skills-table td {
+      padding: 1.5px 0;
+      vertical-align: top;
+    }
+
+    .skills-table td.skill-label {
+      width: 118px;
+      font-weight: 700;
+      color: #000000;
+      padding-right: 12px;
+    }
+
+    /* Responsive & Print */
+    @media (max-width: 640px) {
+      .resume-page {
+        padding: 24px 18px;
+        min-height: auto;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .skills-table td.skill-label {
+        width: 96px;
+      }
+    }
+
     @media print {
-      body { background-color: white; }
-      .no-print { display: none; }
-      .print-shadow-none { shadow: none; border: none; }
+      body {
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .resume-page {
+        max-width: none;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      a {
+        color: #111111 !important;
+        text-decoration: none !important;
+      }
     }
   </style>
 </head>
-<body class="p-4 sm:p-8">
-  
-  <div class="max-w-4xl mx-auto bg-white border border-slate-200 shadow-lg rounded-2xl p-8 sm:p-12 space-y-8">
-    
-    <!-- Top Action Header -->
-    <div class="no-print flex justify-between items-center pb-6 border-b border-slate-200">
-      <a href="index.html" class="text-sm font-semibold text-slate-600 hover:text-teal-600 flex items-center">
-        &larr; Back to Portfolio
+<body>
+
+  <!-- Action Toolbar (Hidden when printing/saving as PDF) -->
+  <div class="toolbar no-print">
+    <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href="assets/Abhinav_K_M_Resume.pdf" download="Abhinav_K_M_Resume.pdf" class="back-link">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Download PDF
       </a>
-      <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 font-mono text-xs font-bold flex items-center shadow">
-        <svg class="w-4 h-4 mr-2 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+      <button type="button" class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
         </svg>
         Print / Save as PDF
       </button>
     </div>
+  </div>
 
-    <!-- CV Header -->
-    <div class="border-b border-slate-200 pb-6 space-y-2">
-      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">ABHINAV K M</h1>
-      <div class="text-xl font-bold text-teal-600">DATA ANALYST</div>
-      <div class="mono text-xs text-slate-600 flex flex-wrap gap-4 pt-2">
-        <span>Email: <a href="mailto:kmabhinav25@gmail.com" class="text-teal-600 underline">kmabhinav25@gmail.com</a></span>
-        <span>Phone: +91 9207302577</span>
-        <span>Location: Malappuram, Kerala</span>
-        <span>LinkedIn: <a href="https://linkedin.com/in/abhinav-k-m" target="_blank" class="text-teal-600 underline">linkedin.com/in/abhinav-k-m</a></span>
-        <span>GitHub: <a href="https://github.com/kmabhinav05" target="_blank" class="text-teal-600 underline">github.com/kmabhinav05</a></span>
+  <main class="resume-page" aria-label="Abhinav K M Resume">
+
+    <!-- Header -->
+    <header class="header">
+      <h1>ABHINAV K M</h1>
+      <div class="role">DATA ANALYST</div>
+      <div class="contact-row">
+        <a href="mailto:kmabhinav25@gmail.com" class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 012-2h16a2 2 0 012 2v14a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm2.2.2L12 11.4 19.8 5.2H4.2zM20 7.6l-7.4 5.9a1 1 0 01-1.2 0L4 7.6V19h16V7.6z"/></svg>
+          kmabhinav25@gmail.com
+        </a>
+        <a href="tel:+919207302577" class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1l-2.22 2.2z"/></svg>
+          +91 9207302577
+        </a>
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          Malappuram, Kerala
+        </span>
       </div>
-    </div>
+      <div class="contact-row" style="margin-top: 3px;">
+        <a href="https://linkedin.com/in/abhinav-k-m" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.85V21h-4V9z"/></svg>
+          linkedin.com/in/abhinav-k-m
+        </a>
+        <a href="https://github.com/kmabhinav05" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+          github.com/kmabhinav05
+        </a>
+      </div>
+    </header>
 
     <!-- Summary -->
-    <div class="space-y-2">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">SUMMARY</h2>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        Motivated BCA graduate and aspiring Data Analyst with a strong foundation in Excel, SQL, Python, Pandas, NumPy, Power BI, and data visualization. Skilled in data cleaning, data analysis, dashboard creation, and extracting meaningful insights from datasets. Possess strong analytical and problem-solving skills with a keen interest in transforming data into actionable business insights. Seeking an entry-level Data Analyst opportunity to apply my skills and grow in a data-driven environment.
+    <section class="section">
+      <h2 class="section-title">Summary</h2>
+      <p class="summary-text">
+        BCA graduate working as a Data Analyst Trainee, skilled in Excel, SQL, Python (Pandas, NumPy) and Power BI. Experienced in data cleaning, exploratory data analysis (EDA), KPI analysis and interactive dashboards. Seeking an entry-level Data Analyst role.
       </p>
-    </div>
+    </section>
 
-    <!-- Professional Experience -->
-    <div class="space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">PROFESSIONAL EXPERIENCE</h2>
-      <div class="space-y-2">
-        <div class="flex justify-between items-baseline font-bold text-slate-900 text-base">
-          <span>DATA ANALYST TRAINEE</span>
-          <span class="mono text-xs font-normal text-slate-500">06/2026 &ndash; Present | MALAPPURAM, KERALA</span>
+    <!-- Experience -->
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Data Analyst Trainee</span>
+          <span class="entry-date">06/2026 &ndash; Present</span>
         </div>
-        <div class="text-xs font-mono text-slate-600">TECHNO DOT ACADEMY OF R&amp;D&amp;I</div>
-        <ul class="text-xs text-slate-700 space-y-1 pl-4 list-disc pt-1">
-          <li>Analyzed and cleaned datasets using Excel, SQL, and Python.</li>
-          <li>Created interactive dashboards and reports using Power BI.</li>
-          <li>Performed data transformation and exploratory data analysis.</li>
-          <li>Used SQL queries including joins, CTEs, subqueries, and window functions.</li>
-          <li>Analyzed KPIs and trends to generate actionable insights.</li>
+        <div class="entry-subtitle">Febno Technologies, Malappuram, Kerala</div>
+        <ul class="bullets">
+          <li>Analyzed, cleaned and transformed datasets using Excel, SQL and Python.</li>
+          <li>Performed EDA and analyzed KPIs and trends to generate actionable insights.</li>
+          <li>Created interactive Power BI dashboards and reports.</li>
+          <li>Wrote SQL queries using joins, CTEs, subqueries and window functions.</li>
         </ul>
       </div>
-    </div>
+    </section>
 
-    <!-- Education -->
-    <div class="space-y-2">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">EDUCATION</h2>
-      <div class="flex justify-between items-baseline font-bold text-slate-900 text-sm">
-        <span>BACHELOR OF COMPUTER APPLICATIONS (BCA)</span>
-        <span class="mono text-xs font-normal text-slate-500">2023 &ndash; 2026 | MALAPPURAM, KERALA</span>
-      </div>
-      <div class="text-xs text-slate-600">UNIVERSITY OF CALICUT</div>
-    </div>
-
-    <!-- Technical Skills -->
-    <div class="space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">SKILLS</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
-          <div class="font-bold text-slate-900 mb-1">Microsoft Excel</div>
-          <p class="text-slate-600">Advanced Excel, VLOOKUP, XLOOKUP, INDEX-MATCH, Pivot Tables, Power Query, DAX, Charts</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
-          <div class="font-bold text-slate-900 mb-1">SQL</div>
-          <p class="text-slate-600">PostgreSQL, MySQL, Joins, Subqueries, CTEs, Window Functions, Aggregate Functions, Data Filtering &amp; Cleaning</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
-          <div class="font-bold text-slate-900 mb-1">Python</div>
-          <p class="text-slate-600">Pandas, NumPy, Matplotlib, Seaborn, Plotly</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
-          <div class="font-bold text-slate-900 mb-1">Power BI</div>
-          <p class="text-slate-600">Data Modeling, DAX, Data Cleaning, Interactive Dashboards, Data Visualization</p>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-100 sm:col-span-2">
-          <div class="font-bold text-slate-900 mb-1">Data Analysis</div>
-          <p class="text-slate-600">Data Cleaning, Data Transformation, EDA, Trend Analysis, KPI Analysis</p>
-        </div>
-      </div>
-    </div>
+    <!-- Skills -->
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <table class="skills-table">
+        <tr>
+          <td class="skill-label">Excel:</td>
+          <td>Advanced Excel, VLOOKUP, XLOOKUP, INDEX-MATCH, Pivot Tables, Power Query, DAX, Charts</td>
+        </tr>
+        <tr>
+          <td class="skill-label">SQL:</td>
+          <td>PostgreSQL, MySQL, Joins, Subqueries, CTEs, Window Functions, Aggregate Functions, Data Filtering and Cleaning</td>
+        </tr>
+        <tr>
+          <td class="skill-label">Python:</td>
+          <td>Pandas, NumPy, Matplotlib, Seaborn, Plotly</td>
+        </tr>
+        <tr>
+          <td class="skill-label">Power BI:</td>
+          <td>Data Modeling, DAX, Data Cleaning, Interactive Dashboards, Data Visualization</td>
+        </tr>
+        <tr>
+          <td class="skill-label">Data Analysis:</td>
+          <td>Data Cleaning, Data Transformation, EDA, Trend Analysis, KPI Analysis</td>
+        </tr>
+      </table>
+    </section>
 
     <!-- Projects -->
-    <div class="space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">PROJECTS</h2>
-      <div class="space-y-2">
-        <div class="font-bold text-slate-900 text-base">Sales Analysis Dashboard | Excel</div>
-        <ul class="text-xs text-slate-700 space-y-1 pl-4 list-disc">
-          <li>Analyzed 1,000 orders to identify revenue, sales trends, and customer spending patterns.</li>
-          <li>Created an interactive Excel dashboard using Pivot Tables, charts, and slicers.</li>
-          <li>Analyzed revenue by occasion, category, product, month, and city.</li>
-          <li>Identified top-performing products and cities using KPI analysis.</li>
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Sales Analysis Dashboard <span style="font-weight: 400;">| Excel</span></span>
+        </div>
+        <ul class="bullets">
+          <li>Analyzed 1,000 orders to identify revenue, sales trends and customer spending patterns.</li>
+          <li>Built an interactive dashboard with Pivot Tables, charts and slicers to show key business metrics.</li>
+          <li>Evaluated revenue by occasion, category, product, month and city, identifying top products and cities.</li>
         </ul>
       </div>
-    </div>
 
-    <!-- Certificates -->
-    <div class="space-y-2">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mono border-b border-slate-200 pb-1">CERTIFICATES</h2>
-      <div class="text-xs text-slate-800 font-semibold">
-        &bull; DATA ANALYTICS USING AI
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Online Bookstore Data Analysis <span style="font-weight: 400;">| PostgreSQL</span></span>
+        </div>
+        <ul class="bullets">
+          <li>Queried Books, Customers and Orders tables using JOINs, GROUP BY, HAVING, aggregate functions and subqueries.</li>
+          <li>Evaluated sales revenue, customer purchasing behavior, book popularity, genre performance and inventory levels.</li>
+        </ul>
       </div>
-    </div>
 
-  </div>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Employee Attendance Dashboard <span style="font-weight: 400;">| Power BI</span></span>
+        </div>
+        <ul class="bullets">
+          <li>Built an interactive dashboard to monitor employee attendance and workforce performance.</li>
+          <li>Created DAX measures for attendance, absence, working hours and late check-ins.</li>
+          <li>Used Power Query, KPI cards, charts and slicers to analyze attendance trends.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Skill Diploma in Data Analytics</span>
+          <span class="entry-date">06/2026 &ndash; Present</span>
+        </div>
+        <div class="entry-subtitle">Techno Dot Academy of R&amp;D&amp;I, Malappuram, Kerala</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Bachelor of Computer Applications (BCA)</span>
+          <span class="entry-date">2023 &ndash; 2026</span>
+        </div>
+        <div class="entry-subtitle">University of Calicut, Malappuram, Kerala</div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section">
+      <h2 class="section-title">Certifications</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="cert-title">
+            Data Analytics Using AI
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            <span style="font-weight: 400;">| Bluegen Solutions</span>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Learned data analysis, data visualization and AI-powered tools for generating actionable business insights.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
 
 </body>
 </html>
